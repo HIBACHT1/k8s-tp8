@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-RUN addgroup --system appgroup && adduser --system --uid 10001 --ingroup appgroup appuser
+RUN groupadd --gid 10001 appgroup && useradd --uid 10001 --gid appgroup --create-home appuser
 
 COPY requirements.txt .
 
@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
 
-RUN chown -R 10001:appgroup /app
+RUN chown -R 10001:10001 /app
 
 USER 10001
 
