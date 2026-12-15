@@ -1,0 +1,15 @@
+api:
+  image:
+    repository: ghcr.io/HIBACHT1/ensah-api
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  replicas: 1
+
+frontend:
+  replicas: 1
+
+postgres:
+  storage: 1Gi
+
+route:
+  hostname: app-dev.local

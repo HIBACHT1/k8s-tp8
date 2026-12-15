@@ -1,0 +1,41 @@
+api:
+  image:
+    repository: ensah/api
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  replicas: 1
+  port: 8000
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+frontend:
+  image:
+    repository: nginx
+    tag: "1.27"
+  replicas: 1
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { cpu: 200m, memory: 128Mi }
+
+postgres:
+  image:
+    repository: postgres
+    tag: "16"
+  storage: 1Gi
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: 500m, memory: 512Mi }
+
+db:
+  secretName: db-cred
+  credentials:
+    POSTGRES_USER: ensah
+    POSTGRES_PASSWORD: changeme123
+    POSTGRES_DB: ensah
+
+route:
+  hostname: app.local
+  gateway:
+    name: eg
+    namespace: tp6
