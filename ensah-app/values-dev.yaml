@@ -1,7 +1,7 @@
 api:
   image:
     repository: ghcr.io/hibacht1/ensah-api
-    tag: "ce85e18c2ae741025c272b50d0d42bb435e428c8"
+    tag: "6a17a6172dde6579c8f4589a75aab9f7168f7bc4"
     pullPolicy: IfNotPresent
   replicas: 1
 
