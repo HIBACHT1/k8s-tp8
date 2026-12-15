@@ -7,7 +7,7 @@ app = Flask(__name__)
 def health():
     return jsonify({
         "status": "healthy",
-        "message": "ENSAH API is running"
+        "message": "ENSAH API - CI/CD GitOps is working!"
     }), 200
 
 if __name__ == "__main__":
