@@ -1,6 +1,6 @@
 api:
   image:
-    repository: ghcr.io/HIBACHT1/ensah-api
+    repository: ghcr.io/hibacht1/ensah-api
     tag: "latest"
     pullPolicy: IfNotPresent
   replicas: 1
